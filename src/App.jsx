@@ -4,8 +4,8 @@ import { createMusic } from './music.js'
 /* ===================== CONFIGURA AQUÍ ===================== */
 const EVENTO = {
   fechaTexto: 'Jueves 17 de Diciembre 2026',
-  fechaCuentaRegresiva: '2026-12-17T17:00:00',
-  hora: 'A partir de las 5:00 PM',
+  fechaCuentaRegresiva: '2026-12-17T16:00:00',
+  hora: 'A partir de las 4:00 PM',
   lugar: 'Salón Bambú · Jardín de Fiestas y Eventos',
   direccion: 'Pensamiento 378, Paso Limón, 29049 Tuxtla Gutiérrez, Chis.',
   mapsUrl: 'https://maps.app.goo.gl/9dwzLkHAG7vPEbWr6',
@@ -271,7 +271,7 @@ export default function App() {
                   </div>
                 ))}
               </div>
-              <p className="note">*Jueves 17 de diciembre, 5:00 PM</p>
+              <p className="note">*Jueves 17 de diciembre, 4:00 PM</p>
             </Reveal>
           </section>
 
