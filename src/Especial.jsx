@@ -1,6 +1,7 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { createMusic } from './music.js'
 import { EVENTO, Snow, Lights, Cactus, Hat, Reveal, Salon, useCountdown, aportes } from './App.jsx'
+import { rsvpActivo, obtenerConfirmacion, confirmarAsistencia, listaConfirmaciones } from './rsvp.js'
 import './especial.css'
 
 /* ============ INVITADOS ESPECIALES ============
@@ -62,6 +63,65 @@ function Pase({ g }) {
   )
 }
 
+function Rsvp({ g }) {
+  const [estado, setEstado] = useState('cargando') // cargando | form | guardando | listo | error
+  const [asistira, setAsistira] = useState(null)
+  const [acomp, setAcomp] = useState(1)
+  const [nombre, setNombre] = useState('')
+  useEffect(() => {
+    obtenerConfirmacion(g.slug)
+      .then((c) => {
+        if (c) { setAsistira(c.asistira); setAcomp(c.acompanantes); setNombre(c.nombre_acompanante || ''); setEstado('listo') }
+        else setEstado('form')
+      })
+      .catch(() => setEstado('form'))
+  }, [g.slug])
+  const enviar = async () => {
+    setEstado('guardando')
+    try { await confirmarAsistencia(g.slug, asistira, asistira ? acomp : 0, nombre); setEstado('listo') }
+    catch { setEstado('error') }
+  }
+  if (estado === 'cargando') return null
+  return (
+    <Reveal className="rsvp-wrap">
+      <section className="rsvp">
+        <h3 className="section-title">Confirme su asistencia</h3>
+        {estado === 'listo' ? (
+          <div className="rsvp-ok">
+            <span>{asistira ? '✅' : '💌'}</span>
+            <p>{asistira
+              ? `¡Gracias! Lo esperamos${acomp ? ' a usted y a su acompañante' : ''}.`
+              : 'Gracias por avisarnos. Lamentamos que no pueda acompañarnos.'}</p>
+            <button className="rsvp-link" onClick={() => setEstado('form')}>Cambiar mi respuesta</button>
+          </div>
+        ) : (
+          <>
+            <div className="rsvp-opts">
+              <button className={asistira === true ? 'on' : ''} onClick={() => setAsistira(true)}>🤠 Sí, asistiré</button>
+              <button className={asistira === false ? 'on no' : ''} onClick={() => setAsistira(false)}>No podré asistir</button>
+            </div>
+            {asistira && (
+              <div className="rsvp-extra">
+                <div className="rsvp-opts small">
+                  <button className={acomp === 1 ? 'on' : ''} onClick={() => setAcomp(1)}>Con 1 acompañante</button>
+                  <button className={acomp === 0 ? 'on' : ''} onClick={() => setAcomp(0)}>Solo yo</button>
+                </div>
+                {acomp === 1 && (
+                  <input value={nombre} onChange={(e) => setNombre(e.target.value)} maxLength={120} placeholder="Nombre de su acompañante (opcional)" />
+                )}
+              </div>
+            )}
+            {estado === 'error' && <p className="rsvp-err">No se pudo guardar. Intente de nuevo.</p>}
+            <button className="cal-btn" disabled={asistira === null || estado === 'guardando'} onClick={enviar}>
+              {estado === 'guardando' ? 'Enviando…' : 'Enviar respuesta'}
+            </button>
+          </>
+        )}
+      </section>
+    </Reveal>
+  )
+}
+
 function Invitacion({ g }) {
   const [open, setOpen] = useState(false)
   const [sound, setSound] = useState(false)
@@ -117,6 +177,7 @@ function Invitacion({ g }) {
           </header>
 
           <Pase g={g} />
+          {rsvpActivo && <Rsvp g={g} />}
 
           <section className="wanted-wrap">
             <Reveal className="wanted">
@@ -183,25 +244,68 @@ function Invitacion({ g }) {
   )
 }
 
-/* Índice privado para el anfitrión: /especiales */
+/* Índice para el anfitrión: /especiales (las respuestas se ven con PIN) */
 function Directorio() {
   const [copiado, setCopiado] = useState('')
+  const [pin, setPin] = useState(() => sessionStorage.getItem('pinEspeciales') || '')
+  const [resp, setResp] = useState(null) // { slug: fila }
+  const [err, setErr] = useState('')
   const copiar = async (slug) => {
     await navigator.clipboard?.writeText(`${window.location.origin}/especiales/${slug}`)
     setCopiado(slug); setTimeout(() => setCopiado(''), 1800)
+  }
+  const cargar = async (p) => {
+    setErr('')
+    try {
+      const filas = await listaConfirmaciones(p)
+      sessionStorage.setItem('pinEspeciales', p)
+      setResp(Object.fromEntries(filas.map((f) => [f.slug, f])))
+    } catch {
+      sessionStorage.removeItem('pinEspeciales'); setResp(null); setErr('PIN incorrecto o sin conexión.')
+    }
+  }
+  useEffect(() => { if (rsvpActivo && pin) cargar(pin) }, []) // eslint-disable-line
+  const filas = resp ? Object.values(resp) : []
+  const asisten = filas.filter((f) => f.asistira)
+  const personas = asisten.reduce((n, f) => n + 1 + f.acompanantes, 0)
+  const estado = (g) => {
+    const f = resp?.[g.slug]
+    return !f ? ['Sin respuesta', 'pend'] : f.asistira ? [`Confirmó · ${1 + f.acompanantes} persona${f.acompanantes ? 's' : ''}`, 'si'] : ['No asistirá', 'no']
   }
   return (
     <main className="vip vip-dir">
       <h1 className="section-title">Invitados especiales</h1>
       <p className="traje-sub">Enlace personal de cada invitado. Cada uno tiene pase para 2 personas.</p>
+      {rsvpActivo && !resp && (
+        <form className="dir-pin" onSubmit={(e) => { e.preventDefault(); cargar(pin) }}>
+          <input type="password" value={pin} onChange={(e) => setPin(e.target.value)} placeholder="PIN para ver confirmaciones" />
+          <button>Ver</button>
+          {err && <p className="rsvp-err">{err}</p>}
+        </form>
+      )}
+      {resp && (
+        <div className="dir-sum">
+          <div><b>{asisten.length}</b><span>confirmaron</span></div>
+          <div><b>{personas}</b><span>personas</span></div>
+          <div><b>{INVITADOS.length - filas.length}</b><span>sin respuesta</span></div>
+        </div>
+      )}
       <ul>
-        {INVITADOS.map((g) => (
-          <li key={g.slug}>
-            <div><strong>{g.titulo} {g.nombre}</strong><span>{g.cargo}</span></div>
-            <a href={`/especiales/${g.slug}`}>Ver</a>
-            <button onClick={() => copiar(g.slug)}>{copiado === g.slug ? '¡Copiado!' : 'Copiar enlace'}</button>
-          </li>
-        ))}
+        {INVITADOS.map((g) => {
+          const [txt, cls] = estado(g)
+          const f = resp?.[g.slug]
+          return (
+            <li key={g.slug}>
+              <div>
+                <strong>{g.titulo} {g.nombre}</strong><span>{g.cargo}</span>
+                {f?.asistira && f.nombre_acompanante && <span>Acompañante: {f.nombre_acompanante}</span>}
+              </div>
+              {resp && <em className={`st ${cls}`}>{txt}</em>}
+              <a href={`/especiales/${g.slug}`}>Ver</a>
+              <button onClick={() => copiar(g.slug)}>{copiado === g.slug ? '¡Copiado!' : 'Copiar enlace'}</button>
+            </li>
+          )
+        })}
       </ul>
     </main>
   )
