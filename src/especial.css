@@ -1,0 +1,99 @@
+/* Estilos exclusivos de /especiales — todo va bajo .vip para no tocar la invitación original */
+.vip { --gold2: #ffe08a; --gold3: #b8862b; }
+.vip .title .t1, .vip .title .t3 { text-shadow: 3px 3px 0 #000a; }
+
+/* sobre */
+.vip .envelope-screen { background: radial-gradient(circle at center, #3a2a0c 0%, var(--night) 75%); }
+.vip .env-back { background: #1b1b1b; }
+.vip .env-front { background: linear-gradient(135deg, #2b2b2b 50%, #1f1f1f 50%); }
+.vip .env-flap { background: #333; }
+.vip .env-letter { background: linear-gradient(135deg, var(--gold2), var(--gold) 55%, var(--gold3)); }
+.env-for { text-align: center; display: grid; gap: 4px; padding: 0 20px; }
+.env-for small { letter-spacing: 3px; text-transform: uppercase; font-size: .72rem; color: var(--gold); }
+.env-for strong { font-family: 'Playfair Display', serif; font-size: clamp(1.2rem, 5vw, 1.7rem); color: var(--paper); }
+
+/* hero */
+.vip-badge {
+  font-family: 'Rye', serif; letter-spacing: 3px; font-size: .85rem; color: #2a1a05;
+  background: linear-gradient(90deg, var(--gold3), var(--gold2), var(--gold3)); background-size: 200%;
+  padding: 7px 18px; border-radius: 999px; margin-top: 12px; box-shadow: 0 0 22px #f2c14e66;
+  animation: up .8s ease 2.2s both, shine 4s linear infinite;
+}
+.vip-for { font-family: 'Playfair Display', serif; font-size: clamp(1.4rem, 5.5vw, 2.3rem); margin-top: 18px; color: var(--gold2); animation: up .8s ease 3.5s both; }
+.vip-for small { font-size: .6em; opacity: .8; }
+.vip-cargo { max-width: 520px; margin-top: 4px; opacity: .85; font-size: 1rem; animation: up .8s ease 3.6s both; }
+
+/* pase / boleto */
+.pase-wrap { padding: 10px 16px 50px; display: flex; justify-content: center; }
+.pase {
+  --notch: 16px;
+  display: grid; grid-template-columns: 1fr 190px; width: 100%; max-width: 720px;
+  color: var(--ink); filter: drop-shadow(0 20px 40px #000c);
+}
+.pase-main, .pase-stub {
+  position: relative; padding: 28px 26px;
+  background:
+    repeating-linear-gradient(135deg, #0000 0 14px, #b8862b12 14px 15px),
+    linear-gradient(160deg, #fff3cf, var(--paper) 55%, #e6cf9c);
+}
+.pase-main {
+  border-radius: 16px 0 0 16px; border: 2px solid var(--gold3); border-right: 0;
+  -webkit-mask: radial-gradient(circle var(--notch) at 100% 0, #0000 98%, #000) top / 100% 51% no-repeat,
+                radial-gradient(circle var(--notch) at 100% 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+          mask: radial-gradient(circle var(--notch) at 100% 0, #0000 98%, #000) top / 100% 51% no-repeat,
+                radial-gradient(circle var(--notch) at 100% 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+}
+.pase-stub {
+  border-radius: 0 16px 16px 0; border: 2px solid var(--gold3); border-left: 2px dashed #8b5a2b88;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 2px;
+  -webkit-mask: radial-gradient(circle var(--notch) at 0 0, #0000 98%, #000) top / 100% 51% no-repeat,
+                radial-gradient(circle var(--notch) at 0 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+          mask: radial-gradient(circle var(--notch) at 0 0, #0000 98%, #000) top / 100% 51% no-repeat,
+                radial-gradient(circle var(--notch) at 0 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+}
+.pase-tag { font-family: 'Rye', serif; font-size: .78rem; letter-spacing: 3px; color: var(--red-d); }
+.pase-lbl { text-transform: uppercase; letter-spacing: 2px; font-size: .68rem; font-weight: 700; color: var(--red-d); margin-top: 14px; }
+.pase-stub .pase-lbl { margin-top: 0; }
+.pase-name { font-family: 'Playfair Display', serif; font-size: clamp(1.4rem, 4.6vw, 2rem); line-height: 1.15; margin-top: 4px; }
+.pase-name small { font-size: .55em; font-weight: 400; opacity: .7; }
+.pase-cargo { font-style: italic; margin-top: 6px; opacity: .8; }
+.pase-data { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 10px; margin-top: 20px; padding-top: 14px; border-top: 2px dotted #8b5a2b88; }
+.pase-data dt { text-transform: uppercase; letter-spacing: 1.5px; font-size: .62rem; font-weight: 700; color: var(--red-d); }
+.pase-data dd { font-family: 'Rye', serif; font-size: .95rem; }
+.pase-num { font-family: 'Sancreek', serif; font-size: 4.6rem; line-height: 1; color: var(--red); }
+.pase-per { font-family: 'Rye', serif; font-size: 1rem; }
+.pase-stub small { opacity: .75; font-size: .78rem; margin-top: 4px; }
+.pase-stub em { margin-top: 12px; font-style: normal; font-weight: 700; letter-spacing: 2px; font-size: .75rem; padding: 3px 10px; border: 1.5px solid var(--leather-d); border-radius: 6px; }
+
+@media (max-width: 620px) {
+  .pase { grid-template-columns: 1fr; }
+  .pase-main { border-radius: 16px 16px 0 0; border-right: 2px solid var(--gold3); border-bottom: 0;
+    -webkit-mask: none; mask: none; }
+  .pase-stub { border-radius: 0 0 16px 16px; border-left: 2px solid var(--gold3); border-top: 2px dashed #8b5a2b88; padding: 18px;
+    -webkit-mask: none; mask: none; }
+  .pase-data { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* botón calendario */
+.cal-btn {
+  margin-top: 18px; cursor: pointer; font-family: 'Rye', serif; font-size: .9rem; color: var(--paper);
+  background: linear-gradient(var(--leather), var(--leather-d)); border: 2px dashed var(--gold);
+  padding: 10px 20px; border-radius: 10px; transition: transform .2s;
+}
+.cal-btn:hover { transform: scale(1.05); }
+
+/* directorio / no encontrado */
+.vip-dir { max-width: 720px; margin: 0 auto; padding: 60px 16px; text-align: center; position: relative; z-index: 2; }
+.vip-dir ul { list-style: none; display: grid; gap: 12px; margin-top: 26px; text-align: left; }
+.vip-dir li {
+  display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-radius: 12px;
+  background: linear-gradient(160deg, #2a1709, #1a3a24); border: 1px solid #f2c14e55;
+}
+.vip-dir li div { flex: 1; display: grid; gap: 2px; }
+.vip-dir li span { font-size: .85rem; opacity: .75; }
+.vip-dir a, .vip-dir button {
+  font: 700 .85rem 'Lato', sans-serif; color: #fff; text-decoration: none; cursor: pointer;
+  background: var(--green); border: 0; padding: 8px 14px; border-radius: 999px;
+}
+.vip-dir button { background: var(--leather); }
+@media (max-width: 520px) { .vip-dir li { flex-wrap: wrap; } .vip-dir li div { flex-basis: 100%; } }

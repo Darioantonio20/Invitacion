@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { createMusic } from './music.js'
 
 /* ===================== CONFIGURA AQUÍ ===================== */
-const EVENTO = {
+export const EVENTO = {
   fechaTexto: 'Jueves 17 de Diciembre 2026',
   fechaCuentaRegresiva: '2026-12-17T16:00:00',
   hora: 'A partir de las 4:00 PM',
@@ -13,7 +13,7 @@ const EVENTO = {
 }
 /* ========================================================== */
 
-const Snow = () => {
+export const Snow = () => {
   const flakes = useMemo(
     () =>
       Array.from({ length: 60 }, (_, i) => ({
@@ -47,7 +47,7 @@ const Snow = () => {
   )
 }
 
-const Lights = () => (
+export const Lights = () => (
   <div className="lights" aria-hidden>
     <svg className="wire" viewBox="0 0 1000 60" preserveAspectRatio="none">
       <path d="M0,10 Q125,55 250,10 T500,10 T750,10 T1000,10" />
@@ -58,7 +58,7 @@ const Lights = () => (
   </div>
 )
 
-const Cactus = ({ className }) => (
+export const Cactus = ({ className }) => (
   <svg className={className} viewBox="0 0 120 200" aria-hidden>
     <path fill="#2f6b3a" d="M50 200V40a10 10 0 0 1 20 0v160z" />
     <path fill="#2f6b3a" d="M50 120H30a10 10 0 0 1-10-10V70a8 8 0 0 1 16 0v34h14zM70 100h16V60a8 8 0 0 1 16 0v40a10 10 0 0 1-10 10H70z" />
@@ -69,7 +69,7 @@ const Cactus = ({ className }) => (
   </svg>
 )
 
-const Hat = () => (
+export const Hat = () => (
   <svg className="hat" viewBox="0 0 200 110" aria-hidden>
     <path fill="#8b5a2b" d="M60 70c0-40 10-60 40-60s40 20 40 60z" />
     <path fill="#6b3e1e" d="M100 10c-8 0-14 10-14 22 4-6 24-6 28 0 0-12-6-22-14-22z" />
@@ -83,7 +83,7 @@ const Hat = () => (
   </svg>
 )
 
-function useCountdown(target) {
+export function useCountdown(target) {
   const [now, setNow] = useState(Date.now())
   useEffect(() => {
     const t = setInterval(() => setNow(Date.now()), 1000)
@@ -98,7 +98,7 @@ function useCountdown(target) {
   }
 }
 
-function Reveal({ children, delay = 0, className = '' }) {
+export function Reveal({ children, delay = 0, className = '' }) {
   const ref = useRef(null)
   const [seen, setSeen] = useState(false)
   useEffect(() => {
@@ -120,7 +120,7 @@ const amenidades = [
   ['🚻', '3 baños'], ['🛜', 'Internet'],
 ]
 
-function Salon() {
+export function Salon() {
   const [sel, setSel] = useState(null)
   return (
     <section className="salon">
@@ -158,7 +158,7 @@ function Salon() {
   )
 }
 
-const aportes = [
+export const aportes = [
   { icon: '🥤', t: 'Refrescos' },
   { icon: '🧊', t: 'Hielo' },
   { icon: '🍗', t: 'Botana' },
