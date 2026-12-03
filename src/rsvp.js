@@ -6,7 +6,8 @@ export const rsvpActivo = Boolean(URL_ && KEY)
 const rpc = async (fn, body) => {
   const r = await fetch(`${URL_}/rest/v1/rpc/${fn}`, {
     method: 'POST',
-    headers: { apikey: KEY, Authorization: `Bearer ${KEY}`, 'Content-Type': 'application/json' },
+    // Las llaves nuevas (sb_publishable_...) van solo en `apikey`; las antiguas (JWT) también como Bearer.
+    headers: { apikey: KEY, ...(KEY.startsWith('sb_') ? {} : { Authorization: `Bearer ${KEY}` }), 'Content-Type': 'application/json' },
     body: JSON.stringify(body),
   })
   if (!r.ok) throw new Error(await r.text())
